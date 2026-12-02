@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "listVersion": "2026-12-02.1",
-  "updatedAt": "2026-12-02T01:39:42+03:00",
+  "listVersion": "2026-12-02.2",
+  "updatedAt": "2026-12-02T16:54:22+03:00",
   "baseCurrency": "TRY",
   "notes": "Fiyatlar aylık ve KDV dahil tüketici fiyatlarıdır. needsReview=true olan kayıtlar uygulamada gösterilmeden önce resmi siteden teyit edilmelidir. Uygulama bu dosyayı açılışta çeker; listVersion değiştiyse yerel kataloğu günceller ve previousPrice farkı olan kayıtlar için zam/indirim bildirimi üretir.",
   "fx": {
@@ -624,7 +624,7 @@
           "seats": 6
         }
       ],
-      "verifiedAt": "2026-11-25",
+      "verifiedAt": "2026-12-02",
       "confidence": "high",
       "needsReview": false,
       "sources": [
