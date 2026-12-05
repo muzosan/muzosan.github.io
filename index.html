@@ -2,135 +2,181 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MUON Studio</title>
-<meta name="description" content="MUON Studio: mobil oyun ve uygulamalar. Bluff, Volea, Çaycı Usta, Dolmuş Çıkmazı, Hane ve Mizan. iPhone ve Android.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUON Studio · Mobil oyunlar ve uygulamalar</title>
+<meta name="description" content="MUON Studio: Bluff, Volea, Mizan, Çaycı Usta, Dolmuş Çıkmazı ve Hane. iPhone için App Store, Android için Google Play.">
+<meta name="theme-color" content="#0b0b12">
+<meta property="og:title" content="MUON Studio">
+<meta property="og:description" content="Mobil oyunlar ve kullanışlı uygulamalar. Bluff, Volea, Mizan, Çaycı Usta, Dolmuş Çıkmazı, Hane.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muzosan.github.io/">
+<meta property="og:image" content="https://muzosan.github.io/logos/bluff.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b12'/%3E%3Cpath d='M14 46V18l18 20 18-20v28' fill='none' stroke='%23c8f560' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg1:#180e38;--bg2:#4a2896;--bg3:#54146a;--pink:#ff5078;--teal:#28dcbe;--soft:#dcd2ff;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+  :root{
+    --bg:#0b0b12;--card:#13131d;--card2:#181826;--line:rgba(255,255,255,.09);
+    --fg:#f5f5fa;--muted:#a3a3b8;--lime:#c8f560;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Poppins,system-ui,sans-serif;color:#fff;min-height:100vh;
-    background:radial-gradient(ellipse at 50% 10%,var(--bg2) 0%,transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg3));}
-  .wrap{max-width:960px;margin:0 auto;padding:56px 16px 40px}
-  header{text-align:center;margin-bottom:48px}
-  .brand{font-weight:700;font-size:15px;letter-spacing:.3em;color:var(--soft)}
-  h1{font-size:clamp(32px,7vw,54px);font-weight:700;margin:14px 0 10px;line-height:1.1;text-wrap:balance}
-    .apps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px}
-  .card.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:26px;padding:30px}
-  .head{display:flex;gap:16px;align-items:center}
-  .logo{width:72px;height:72px;border-radius:18px;flex:none;display:grid;place-items:center;overflow:hidden;
-    background:linear-gradient(135deg,#7b5cff,#4a2ca8);box-shadow:0 12px 28px rgba(0,0,0,.35);font-size:36px}
-  .card.wide .logo{width:116px;height:116px;border-radius:28px;font-size:56px}
-  .logo img{width:100%;height:100%;object-fit:cover;display:block}
-  .logo.green{background:linear-gradient(135deg,#1fbf73,#0e6b45)}
-  .logo.home{background:#B4532F}
-  .tag{display:inline-block;font-size:12px;font-weight:500;color:var(--teal);border:1px solid var(--teal);border-radius:99px;padding:2px 11px;margin-bottom:6px}
-  .tag.soon{color:#ffd27a;border-color:#ffd27a}
-  h2{font-size:22px;font-weight:700;line-height:1.2}
-  .card.wide h2{font-size:30px}
-  h2 span{color:var(--pink)}
-  .card p{color:var(--soft);line-height:1.6;font-size:15px}
-  .info{flex:1;min-width:0}
-  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-  .card.wide .btns{margin-top:16px}
-  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:99px;background:#fff;color:#1e143c}
-  .btn.alt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
-  .btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-  .soon-line{margin-top:28px;text-align:center;color:var(--soft)}
-  footer{margin-top:48px;text-align:center;color:var(--soft);font-size:14px;line-height:2}
-  footer a{color:#fff}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg);min-height:100vh;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);position:relative;overflow-x:hidden}
+  /* soft aurora background */
+  body::before{content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(40% 60% at 15% 20%,rgba(123,93,252,.28),transparent 70%),
+      radial-gradient(35% 55% at 85% 10%,rgba(200,245,96,.16),transparent 70%),
+      radial-gradient(45% 60% at 55% 55%,rgba(40,200,190,.12),transparent 70%)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;
+    -webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%)}
+  .wrap{max-width:980px;margin:0 auto;padding:48px 18px 36px}
+  header{text-align:center;margin-bottom:40px}
+  .mark{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.22em;font-size:13px;color:var(--muted);
+    border:1px solid var(--line);padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.04)}
+  .mark i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+  h1{font-size:clamp(34px,8vw,60px);line-height:1.04;font-weight:700;letter-spacing:-.02em;margin:22px 0 14px;text-wrap:balance}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--lime),#7be0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:clamp(15px,2.4vw,18px);max-width:520px;margin:0 auto;line-height:1.55}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{--c:#7b5dfc;position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:26px;
+    background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);overflow:hidden;
+    transition:transform .25s ease,border-color .25s ease}
+  .card::before{content:"";position:absolute;inset:-40% -30% auto auto;width:70%;height:90%;border-radius:50%;
+    background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 38%,transparent),transparent);opacity:.55;pointer-events:none;transition:opacity .25s}
+  .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+  .card:hover::before{opacity:.9}
+  .head{display:flex;gap:16px;align-items:center;position:relative}
+  .logo{width:76px;height:76px;border-radius:19px;flex:none;object-fit:cover;display:block;background:#222;
+    box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1)}
+  .name{font-size:23px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+  .kind{display:inline-block;margin-top:6px;font-size:12px;font-weight:500;color:var(--c);letter-spacing:.04em;text-transform:uppercase}
+  .card p{position:relative;color:#c4c4d6;font-size:15px;line-height:1.55;flex:1}
+  .stores{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .store{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:52px;padding:8px 14px;border-radius:14px;
+    text-decoration:none;color:#0b0b12;background:#fff;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer;
+    transition:transform .15s ease,background .15s ease}
+  .store small{font-size:11px;font-weight:500;opacity:.65;letter-spacing:.02em}
+  .store:hover{transform:translateY(-1px);background:var(--c)}
+  .store:active{transform:scale(.98)}
+  .store.off{background:transparent;color:var(--muted);border:1px dashed rgba(255,255,255,.22);cursor:default}
+  .store.off:hover{transform:none;background:transparent}
+  .store:focus-visible,.links a:focus-visible,footer a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+  .links{position:relative;display:flex;gap:16px;font-size:13px}
+  .links a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding:4px 0}
+  .links a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+  .bluff{--c:#8f77ff}.volea{--c:#d4ff3a}.mizan{--c:#b9f24a}.cayci{--c:#f0a43a}.dolmus{--c:#ffd23f}.hane{--c:#e0734a}
+  .note{margin-top:30px;text-align:center;color:var(--muted);font-size:14px}
+  footer{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px;line-height:2}
+  footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+  @media (prefers-reduced-motion:no-preference){
+    .card{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+    .card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}
+    .card:nth-child(4){animation-delay:.15s}.card:nth-child(5){animation-delay:.2s}.card:nth-child(6){animation-delay:.25s}
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  }
+  @media (prefers-reduced-motion:reduce){.card,.store{transition:none}}
   @media (max-width:700px){
-    .apps{grid-template-columns:1fr}
-    .card.wide{flex-direction:column;align-items:flex-start;padding:24px}
-    .card.wide .logo{width:88px;height:88px;font-size:44px}
+    .wrap{padding-top:36px}
+    .grid{grid-template-columns:1fr}
+    .logo{width:68px;height:68px;border-radius:17px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand">MUON STUDIO</div>
-    <h1>Eğlenceli mobil oyunlar<br>ve kullanışlı uygulamalar</h1>
+    <span class="mark"><i></i>MUON STUDIO</span>
+    <h1>Mobil oyunlar ve <em>kullanışlı uygulamalar</em></h1>
+    <p class="lead">Aşağıdan uygulamayı seç, telefonuna göre App Store ya da Google Play'den indir.</p>
   </header>
 
-  <main class="apps">
-    <section class="card wide">
-      <div class="logo" aria-hidden="true"><img src="logos/bluff.png" alt="" onerror="this.replaceWith('🕵️')"></div>
-      <div class="info">
-        <span class="tag">Şimdi yayında</span>
-        <h2>Bluff: <span>Sahtekarı Bul</span></h2>
-        <p>Tek telefonla arkadaşlarınla oynayabileceğin bir parti oyunu. Herkes gizli kelimeyi bilir, sadece sahtekar bilmez. İpuçlarıyla onu yakalayabilecek misiniz?</p>
-        <div class="btns">
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.muaz.bluff">Google Play</a>
-          <a class="btn" href="https://apps.apple.com/tr/app/id6823398826">App Store</a>
-          <a class="btn alt" href="https://muzosan.github.io/bluff-privacy/">Gizlilik</a>
-        </div>
+  <main class="grid">
+
+    <section class="card bluff">
+      <div class="head">
+        <img class="logo" src="logos/bluff.png" alt="Bluff logosu" width="76" height="76">
+        <div><h2 class="name">Bluff</h2><span class="kind">Parti oyunu</span></div>
       </div>
+      <p>Tek telefonla arkadaşlarınla oyna. Herkes gizli kelimeyi bilir, sadece sahtekâr bilmez. İpuçlarıyla onu yakalayabilecek misiniz?</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/tr/app/id6823398826"><small>iPhone için</small>App Store</a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.muaz.bluff"><small>Android için</small>Google Play</a>
+      </div>
+      <div class="links"><a href="https://muzosan.github.io/bluff-privacy/">Gizlilik</a></div>
     </section>
 
-    <section class="card">
+    <section class="card volea">
       <div class="head">
-        <div class="logo green" aria-hidden="true"><img src="logos/volea.png" alt="" onerror="this.replaceWith('⚽')"></div>
-        <div><span class="tag soon">Yakında</span><h2>Volea</h2></div>
+        <img class="logo" src="logos/volea.png" alt="Volea logosu" width="76" height="76">
+        <div><h2 class="name">Volea</h2><span class="kind">Futbol bilgi oyunu</span></div>
       </div>
       <p>Futbol bilgi arenası. XOX, Kulüp Avı, Kariyer Zinciri ve daha fazla modla futbol bilgini arkadaşlarına karşı sına.</p>
-      <div class="btns">
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.muonstudio.volea">Google Play</a>
-        <a class="btn alt" href="volea/gizlilik.html">Gizlilik</a>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/tr/app/id6823547402"><small>iPhone için</small>App Store</a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.muonstudio.volea"><small>Android için</small>Google Play</a>
       </div>
+      <div class="links"><a href="volea/gizlilik.html">Gizlilik</a></div>
     </section>
 
-    <section class="card">
+    <section class="card mizan">
       <div class="head">
-        <div class="logo" aria-hidden="true"><img src="cayci_usta/icon.png" alt=""></div>
-        <div><span class="tag soon">Yakında</span><h2>Çaycı Usta</h2></div>
-      </div>
-      <p>Mahalle çay ocağını Boğaz yalısına kadar büyüt. 7 mekân, 28 lezzet, 28 usta.</p>
-      <div class="btns">
-        <a class="btn" href="cayci_usta/">Tanıtım</a>
-        <a class="btn alt" href="cayci_usta/privacy.html">Gizlilik</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="head">
-        <div class="logo" aria-hidden="true"><img src="dolmus-cikmazi/icon.png" alt=""></div>
-        <div><span class="tag soon">Yakında</span><h2>Dolmuş Çıkmazı</h2></div>
-      </div>
-      <p>Sıkışan sokağı doğru sırayla boşalt. 14 semt, 700 seviye ve bitmeyen Sonsuz Trafik ile beyin yakan bir ok bulmacası.</p>
-      <div class="btns">
-        <a class="btn" href="dolmus-cikmazi/">Tanıtım</a>
-        <a class="btn alt" href="dolmus-cikmazi/privacy.html">Gizlilik</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="head">
-        <div class="logo home" aria-hidden="true"><svg viewBox="0 0 100 100" width="44" height="44" fill="none" stroke="#F7F2EA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 50 50 18 86 50"/><path d="M25 41v43h50V41"/><path d="M41.5 45h17v30L50 66.5 41.5 75z" fill="#F7F2EA" stroke="none"/></svg></div>
-        <div><span class="tag soon">Yakında</span><h2>Hane</h2></div>
-      </div>
-      <p>Evinin hafızası. Garanti, bakım, belgeler ve ustalar tek yerde; zamanı gelince Hane sana hatırlatır.</p>
-      <div class="btns">
-        <a class="btn" href="https://muzosan.github.io/hane/">Tanıtım</a>
-        <a class="btn alt" href="https://muzosan.github.io/hane/gizlilik.html">Gizlilik</a>
-      </div>
-    </section>
-    <section class="card">
-      <div class="head">
-        <div class="logo" aria-hidden="true"><img src="mizan/icon.png" alt=""></div>
-        <div><span class="tag soon">Yakında</span><h2>Mizan</h2></div>
+        <img class="logo" src="mizan/icon.png" alt="Mizan logosu" width="76" height="76">
+        <div><h2 class="name">Mizan</h2><span class="kind">Abonelik takibi</span></div>
       </div>
       <p>Aboneliklerin tek ekranda. Yenilemeden önce hatırlatır, zamları ve dövizli faturalarını takip eder. Reklamsız, hesapsız.</p>
-      <div class="btns">
-        <a class="btn" href="mizan/">Tanıtım</a>
-        <a class="btn alt" href="mizan/gizlilik.html">Gizlilik</a>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/tr/app/id6827961809"><small>iPhone için</small>App Store</a>
+        <span class="store off" aria-disabled="true"><small>Android için</small>Google Play · Yakında</span>
       </div>
+      <div class="links"><a href="mizan/">Tanıtım</a><a href="mizan/gizlilik.html">Gizlilik</a></div>
     </section>
+
+    <section class="card cayci">
+      <div class="head">
+        <img class="logo" src="cayci_usta/icon.png" alt="Çaycı Usta logosu" width="76" height="76">
+        <div><h2 class="name">Çaycı Usta</h2><span class="kind">Çay ocağı oyunu</span></div>
+      </div>
+      <p>Mahalle çay ocağını Boğaz yalısına kadar büyüt. Demle, servis et, mekânını geliştir.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/tr/app/id6824089124"><small>iPhone için</small>App Store</a>
+        <span class="store off" aria-disabled="true"><small>Android için</small>Google Play · Yakında</span>
+      </div>
+      <div class="links"><a href="cayci_usta/">Tanıtım</a><a href="cayci_usta/privacy.html">Gizlilik</a></div>
+    </section>
+
+    <section class="card dolmus">
+      <div class="head">
+        <img class="logo" src="dolmus-cikmazi/icon.png" alt="Dolmuş Çıkmazı logosu" width="76" height="76">
+        <div><h2 class="name">Dolmuş Çıkmazı</h2><span class="kind">Trafik bulmacası</span></div>
+      </div>
+      <p>Sıkışan sokağı doğru sırayla boşalt. 20 semt, 1000 seviye ve bitmeyen Sonsuz Trafik ile beyin yakan bir ok bulmacası.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/tr/app/id6827303753"><small>iPhone için</small>App Store</a>
+        <span class="store off" aria-disabled="true"><small>Android için</small>Google Play · Yakında</span>
+      </div>
+      <div class="links"><a href="dolmus-cikmazi/">Tanıtım</a><a href="dolmus-cikmazi/privacy.html">Gizlilik</a></div>
+    </section>
+
+    <section class="card hane">
+      <div class="head">
+        <img class="logo" src="logos/hane.png" alt="Hane logosu" width="76" height="76">
+        <div><h2 class="name">Hane</h2><span class="kind">Garanti ve bakım takibi</span></div>
+      </div>
+      <p>Evinin hafızası. Garanti, bakım, belgeler ve ustalar tek yerde; zamanı gelince Hane sana hatırlatır.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/tr/app/id6823599656"><small>iPhone için</small>App Store</a>
+        <span class="store off" aria-disabled="true"><small>Android için</small>Google Play · Yakında</span>
+      </div>
+      <div class="links"><a href="https://muzosan.github.io/hane/">Tanıtım</a><a href="https://muzosan.github.io/hane/gizlilik.html">Gizlilik</a></div>
+    </section>
+
   </main>
 
-  <p class="soon-line">Yeni oyun ve uygulamalar yolda. Takipte kal!</p>
+  <p class="note">Yeni oyun ve uygulamalar yolda. Takipte kal!</p>
 
   <footer>
     Instagram: <a href="https://www.instagram.com/muonstudio.dev/">@muonstudio.dev</a><br>
