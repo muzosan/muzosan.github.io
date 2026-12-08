@@ -1,6 +1,17 @@
 {
-  "pending": {},
-  "run_id": "47991193109",
-  "last_run": "2026-12-08T08:03:21+03:00",
-  "last_problem_hash": "4da5b3c549eb3f962a69aabdc6bfa0e4079ed86b"
+  "pending": {
+    "hbo-max/standart": {
+      "price": 259.9,
+      "first_seen": "2026-12-08",
+      "run": "48094301778"
+    },
+    "hbo-max/ozel": {
+      "price": 349.9,
+      "first_seen": "2026-12-08",
+      "run": "48094301778"
+    }
+  },
+  "run_id": "48094301778",
+  "last_run": "2026-12-08T18:30:24+03:00",
+  "last_problem_hash": "8e0d97970a58c055b6d0194afcc03038846633f3"
 }
