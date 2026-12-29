@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELEVENIQ · Futbol Quiz ve Kadro Oyunu</title>
+<meta name="description" content="ELEVENIQ: arkadaşlarına karşı oynadığın futbol bilgisi oyunu. Kadronu açık artırmada kur ya da gizli futbolcuyu ilk sen bul. 2-8 kişi, çevrimiçi ya da tek telefonda.">
+<meta name="theme-color" content="#0F2B28">
+<meta property="og:title" content="ELEVENIQ · Futbol Quiz ve Kadro Oyunu">
+<meta property="og:description" content="Kadronu açık artırmada kur ya da gizli futbolcuyu ilk sen bul. 2-8 kişi, çevrimiçi ya da tek telefonda.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muzosan.github.io/eleveniq/">
+<meta property="og:image" content="https://muzosan.github.io/eleveniq/og.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  @font-face { font-family: Anybody; src: url(anybody-latin-ext.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; unicode-range: U+0100-02BA,U+1E00-1E9F,U+20A0-20C0; }
+  @font-face { font-family: Anybody; src: url(anybody-latin.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122; }
+  :root { --p950: #081B19; --p900: #0F2B28; --p800: #173934; --p700: #21504A; --line: #35685F; --chalk: #F1F0E6; --muted: #B9CBC4; --ball: #FF7A2F; --win: #84E0CF; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  /* biçilmiş çim şeritleri */
+  body { color: var(--chalk); background: repeating-linear-gradient(180deg, #0F2B28 0 120px, #12312D 120px 240px);
+         font: 560 17px/1.55 Anybody, system-ui, sans-serif; font-stretch: 90%; }
+  a { color: var(--win); }
+  :focus-visible { outline: 3px solid #8FD0FF; outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 0; }
+  .top a { color: var(--muted); text-decoration: none; font-weight: 700; padding: 12px 0; }
+  .lang-btn { background: var(--p700); color: var(--chalk); border: 0; border-radius: 3px 14px 3px 3px; min-height: 44px; padding: 0 18px; font: inherit; font-weight: 750; cursor: pointer; }
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 36px 0 56px; }
+  .word { display: block; width: min(100%, 520px); height: auto; }
+  .hero h2 { font-size: clamp(1.7rem, 4.6vw, 2.7rem); line-height: 1.06; font-weight: 860; font-stretch: 80%; margin: 26px 0 12px; text-wrap: balance; }
+  .lead { color: var(--muted); font-size: 1.12rem; max-width: 34em; }
+  .stores { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+  .store { display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; font-weight: 800; border-radius: 3px 16px 3px 3px; background: var(--p700); color: var(--chalk); box-shadow: 0 6px 0 #0A201D; }
+  .shot { justify-self: center; display: block; width: min(300px, 74vw); height: auto; border-radius: 26px; }
+  section { padding: 46px 0; border-top: 3px solid var(--line); }
+  section > h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.1; font-weight: 860; font-stretch: 80%; margin-bottom: 20px; }
+  h3 { font-size: 1.15rem; line-height: 1.25; font-weight: 820; font-stretch: 100%; margin-bottom: 6px; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .mode { padding: 24px; background: var(--chalk); color: var(--p900); border-radius: 3px 40px 3px 3px; }
+  .mode h3 { font-size: 1.6rem; font-stretch: 84%; } .mode p { color: #2A4A45; }
+  .mode + .mode { background: var(--p950); color: var(--chalk); } .mode + .mode p { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .card p { color: var(--muted); overflow-wrap: anywhere; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; }
+  .shots img { width: 200px; height: auto; flex: none; border-radius: 18px; scroll-snap-align: start; }
+  footer { padding: 30px 0 48px; color: var(--muted); border-top: 3px solid var(--line); font-size: 16px; }
+  footer a { display: inline-block; padding: 10px 18px 10px 0; }
+  footer p { max-width: 46em; margin-top: 10px; }
+  html:not([lang="en"]) [data-l="en"], html[lang="en"] [data-l="tr"] { display: none !important; }
+  @media (min-width: 900px) { .shots { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; } .shots img { width: 100%; } }
+  @media (max-width: 760px) { .hero, .grid, .modes { grid-template-columns: 1fr; } .hero { padding-top: 22px; } .grid { gap: 22px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../">MUON Studio</a>
+    <button class="lang-btn" id="lang" type="button">English</button>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1><img class="word" src="eleveniq-wordmark.svg" alt="ELEVENIQ" width="520" height="107"></h1>
+      <h2 data-l="tr">Futbolu gerçekten kim biliyor?</h2><h2 data-l="en">Who really knows football?</h2>
+      <p class="lead" data-l="tr">Arkadaşlarına karşı oynadığın futbol bilgisi oyunu. Kadronu açık artırmada kur ya da gizli futbolcuyu herkesten önce bul.</p><p class="lead" data-l="en">A football knowledge game you play against your friends. Build a squad at auction or name the hidden footballer first.</p>
+      <div class="stores">
+        <span class="store">App Store · &nbsp;<span data-l="tr">Yakında</span><span data-l="en">Coming soon</span></span>
+        <span class="store">Google Play · &nbsp;<span data-l="tr">Yakında</span><span data-l="en">Coming soon</span></span>
+      </div>
+    </div>
+    <img class="shot" data-l="tr" src="tr_4.jpg" alt="Hidden Footballer turu: ipuçları sırayla açılıyor" width="540" height="1174"><img class="shot" data-l="en" src="en_4.jpg" alt="A Hidden Footballer round with clues opening one by one" width="540" height="1174">
+  </div>
+
+  <section>
+    <h2 data-l="tr">Tek oyunda iki mod</h2><h2 data-l="en">Two modes in one game</h2>
+    <div class="modes">
+      <div class="mode"><h3>Squad Empire</h3>
+        <p data-l="tr">Herkes aynı bütçeyle başlar ve beş transfer yapar. Teklif ver, rakibini yanılt, futbolcuyu kap. Masada üç kapalı zarf var ve maçı yalnız biri belirler. Üçüne de hazırlan ya da birine oyna.</p><p data-l="en">Everyone starts with the same budget and makes five signings. Bid, bluff and beat your rivals to the player. Three sealed envelopes are on the table and only one decides the match. Build for all three, or focus on one.</p></div>
+      <div class="mode"><h3>Hidden Footballer</h3>
+        <p data-l="tr">Tek bir futbolcu, sırayla açılan ipuçları. İlk bilen golü atar. İlk yanlış sarı kart, ikincisi kırmızı. Eşitlik altın golle bozulur.</p><p data-l="en">One footballer, clues that open one by one. The first to name him scores. Your first wrong guess is a yellow card, the second is a red. Ties are settled by a golden goal.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-l="tr">Nasıl istersen öyle oyna</h2><h2 data-l="en">Play it your way</h2>
+    <div class="grid">
+      <div class="card"><h3 data-l="tr">Çevrimiçi odalar</h3><h3 data-l="en">Online rooms</h3>
+        <p data-l="tr">2-8 kişi. Kodu gönder, arkadaşların gelsin, maç başlasın.</p><p data-l="en">2 to 8 players. Share the code, wait for your friends and kick off.</p></div>
+      <div class="card"><h3 data-l="tr">Takım maçları</h3><h3 data-l="en">Team matches</h3>
+        <p data-l="tr">2v2, 3v3 ve 4v4. Takım arkadaşının gözcüsü sana da ipucu verir.</p><p data-l="en">2v2, 3v3 and 4v4. Your teammate’s scout gives you a clue too.</p></div>
+      <div class="card"><h3 data-l="tr">Tek telefon</h3><h3 data-l="en">One phone</h3>
+        <p data-l="tr">Telefonu elden ele verin, internetsiz oynayın.</p><p data-l="en">Pass the phone around and play without internet.</p></div>
+      <div class="card"><h3 data-l="tr">Botlara karşı</h3><h3 data-l="en">Against bots</h3>
+        <p data-l="tr">Tek başınayken pratik yap. İnternet gerekmez.</p><p data-l="en">Practise on your own. No internet needed.</p></div>
+      <div class="card"><h3 data-l="tr">Yaklaşık 15.000 futbolcu</h3><h3 data-l="en">Around 15,000 footballers</h3>
+        <p data-l="tr">Bilgiler Wikidata gibi herkese açık kaynaklardan gelir.</p><p data-l="en">The facts come from public sources such as Wikidata.</p></div>
+      <div class="card"><h3 data-l="tr">7 dil, hesap yok</h3><h3 data-l="en">7 languages, no account</h3>
+        <p data-l="tr">Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca ve Felemenkçe. Reklam da yok.</p><p data-l="en">English, Turkish, Spanish, German, French, Italian and Dutch. No ads either.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-l="tr">Ekran görüntüleri</h2><h2 data-l="en">Screenshots</h2>
+    <div class="shots">
+      <img data-l="tr" src="tr_1.jpg" alt="Ana ekran" width="540" height="1174" loading="lazy">
+      <img data-l="tr" src="tr_2.jpg" alt="Mod seçimi" width="540" height="1174" loading="lazy">
+      <img data-l="tr" src="tr_3.jpg" alt="4v4 takım maçı lobisi" width="540" height="1174" loading="lazy">
+      <img data-l="tr" src="tr_4.jpg" alt="İpuçlarıyla gizli futbolcu" width="540" height="1174" loading="lazy">
+      <img data-l="tr" src="tr_5.jpg" alt="Tek telefonda oyuncu listesi" width="540" height="1174" loading="lazy">
+      <img data-l="en" src="en_1.jpg" alt="Home screen" width="540" height="1174" loading="lazy">
+      <img data-l="en" src="en_2.jpg" alt="Choosing a mode" width="540" height="1174" loading="lazy">
+      <img data-l="en" src="en_3.jpg" alt="4v4 team match lobby" width="540" height="1174" loading="lazy">
+      <img data-l="en" src="en_4.jpg" alt="Hidden footballer clues" width="540" height="1174" loading="lazy">
+      <img data-l="en" src="en_5.jpg" alt="Player list on one phone" width="540" height="1174" loading="lazy">
+    </div>
+  </section>
+
+  <section id="destek">
+    <h2 data-l="tr">Destek</h2><h2 data-l="en">Support</h2>
+    <div class="grid">
+      <div class="card"><h3 data-l="tr">İletişim</h3><h3 data-l="en">Contact</h3>
+        <p><a href="mailto:muazonurluer2312@gmail.com?subject=ELEVENIQ">muazonurluer2312@gmail.com</a></p>
+        <p data-l="tr">Hata, öneri ya da soru için yaz.</p><p data-l="en">Write to us with bugs, ideas or questions.</p></div>
+      <div class="card"><h3 data-l="tr">Yanlış futbolcu bilgisi mi gördün?</h3><h3 data-l="en">Found a wrong player fact?</h3>
+        <p data-l="tr">Futbolcunun adını ve yanlış olan bilgiyi bize yaz, düzeltelim.</p><p data-l="en">Email us the player’s name and what is wrong, and we will correct it.</p></div>
+      <div class="card"><h3 data-l="tr">İstatistiklerim nerede saklanıyor?</h3><h3 data-l="en">Where are my stats saved?</h3>
+        <p data-l="tr">Yalnız telefonunda. Hesap yok; uygulamayı silersen istatistiklerin de silinir.</p><p data-l="en">Only on your phone. There are no accounts, so deleting the app deletes your stats.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="gizlilik.html" data-l="tr">Gizlilik Politikası</a><a href="gizlilik.html#en" data-l="en">Privacy Policy</a>
+    <a href="https://www.instagram.com/muonstudio.dev/">Instagram</a>
+    <p data-l="tr">ELEVENIQ bağımsız bir oyundur. Hiçbir futbolcu, kulüp, lig ya da federasyonla bağlantılı değildir.</p><p data-l="en">ELEVENIQ is an independent game. It is not affiliated with any footballer, club, league or federation.</p>
+    <p>© 2026 MUON Studio</p>
+  </footer>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('lang');
+    function set(l) { root.lang = l; btn.textContent = l === 'tr' ? 'English' : 'Türkçe'; }
+    var start = 'tr';
+    try { start = localStorage.getItem('eq_lang') || ((navigator.language || 'tr').slice(0, 2) === 'tr' ? 'tr' : 'en'); } catch (e) {}
+    set(start);
+    btn.addEventListener('click', function () {
+      var l = root.lang === 'tr' ? 'en' : 'tr'; set(l);
+      try { localStorage.setItem('eq_lang', l); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

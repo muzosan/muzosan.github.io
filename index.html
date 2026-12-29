@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MUON Studio · Mobil oyunlar ve uygulamalar</title>
-<meta name="description" content="MUON Studio: Bluff, Volea, Mizan, Çaycı Usta, Dolmuş Çıkmazı ve Hane. iPhone için App Store, Android için Google Play.">
+<meta name="description" content="MUON Studio: Bluff, Volea, ELEVENIQ, Mizan, Çaycı Usta, Dolmuş Çıkmazı ve Hane. iPhone için App Store, Android için Google Play.">
 <meta name="theme-color" content="#0b0b12">
 <meta property="og:title" content="MUON Studio">
-<meta property="og:description" content="Mobil oyunlar ve kullanışlı uygulamalar. Bluff, Volea, Mizan, Çaycı Usta, Dolmuş Çıkmazı, Hane.">
+<meta property="og:description" content="Mobil oyunlar ve kullanışlı uygulamalar. Bluff, Volea, ELEVENIQ, Mizan, Çaycı Usta, Dolmuş Çıkmazı, Hane.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://muzosan.github.io/">
 <meta property="og:image" content="https://muzosan.github.io/logos/bluff-v2.png">
@@ -45,6 +45,7 @@
   .card{--c:#7b5dfc;position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:26px;
     background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);overflow:hidden;
     transition:transform .25s ease,border-color .25s ease}
+  .card:last-child:nth-child(odd){grid-column:1/-1}
   .card::before{content:"";position:absolute;inset:-40% -30% auto auto;width:70%;height:90%;border-radius:50%;
     background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 38%,transparent),transparent);opacity:.55;pointer-events:none;transition:opacity .25s}
   .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
@@ -68,14 +69,14 @@
   .links{position:relative;display:flex;gap:16px;font-size:13px}
   .links a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding:4px 0}
   .links a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
-  .bluff{--c:#8f77ff}.volea{--c:#d4ff3a}.mizan{--c:#b9f24a}.cayci{--c:#f0a43a}.dolmus{--c:#ffd23f}.hane{--c:#e0734a}
+  .bluff{--c:#8f77ff}.volea{--c:#d4ff3a}.eleveniq{--c:#ff7a2f}.mizan{--c:#b9f24a}.cayci{--c:#f0a43a}.dolmus{--c:#ffd23f}.hane{--c:#e0734a}
   .note{margin-top:30px;text-align:center;color:var(--muted);font-size:14px}
   footer{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px;line-height:2}
   footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
   @media (prefers-reduced-motion:no-preference){
     .card{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
     .card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}
-    .card:nth-child(4){animation-delay:.15s}.card:nth-child(5){animation-delay:.2s}.card:nth-child(6){animation-delay:.25s}
+    .card:nth-child(4){animation-delay:.15s}.card:nth-child(5){animation-delay:.2s}.card:nth-child(6){animation-delay:.25s}.card:nth-child(7){animation-delay:.3s}
     @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   }
   @media (prefers-reduced-motion:reduce){.card,.store{transition:none}}
@@ -120,6 +121,19 @@
         <a class="store" href="https://play.google.com/store/apps/details?id=com.muonstudio.volea"><small>Android için</small>Google Play</a>
       </div>
       <div class="links"><a href="volea/">Tanıtım</a><a href="volea/gizlilik.html">Gizlilik</a></div>
+    </section>
+
+    <section class="card eleveniq">
+      <div class="head">
+        <img class="logo" src="eleveniq/icon.png" alt="ELEVENIQ logosu" width="76" height="76">
+        <div><h2 class="name">ELEVENIQ</h2><span class="kind">Futbol quiz ve kadro oyunu</span></div>
+      </div>
+      <p>Kadronu açık artırmada kur ya da gizli futbolcuyu herkesten önce bul. 2-8 kişi, çevrimiçi, botlarla ya da tek telefonda.</p>
+      <div class="stores">
+        <span class="store off" aria-disabled="true"><small>iPhone için</small>App Store · Yakında</span>
+        <span class="store off" aria-disabled="true"><small>Android için</small>Google Play · Yakında</span>
+      </div>
+      <div class="links"><a href="eleveniq/">Tanıtım</a><a href="eleveniq/gizlilik.html">Gizlilik</a></div>
     </section>
 
     <section class="card mizan">
